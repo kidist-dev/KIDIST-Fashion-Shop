@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function About() {
   return (
-    <main className="about-page">
+    <section className="about-page">
 
   
 
@@ -188,7 +188,7 @@ function About() {
 
       </section>
 
-    </main>
+    </section>
   );
 }
 

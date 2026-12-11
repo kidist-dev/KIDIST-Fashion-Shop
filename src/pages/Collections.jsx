@@ -37,7 +37,7 @@ function Collections() {
   ];
 
   return (
-    <main className="collections-page">
+    <section className="collections-page">
 
       {/* HERO */}
 
@@ -150,7 +150,7 @@ function Collections() {
 
       </section>
 
-    </main>
+    </section>
   );
 }
 

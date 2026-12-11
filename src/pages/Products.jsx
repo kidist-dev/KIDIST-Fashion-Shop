@@ -3,10 +3,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import initialProducts from "../data/products.js";
 
-function Products() {
+function Products({ embedded = false }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  // Load products added through the admin page, if available.
+  // Load products added through the admin page.
   const [adminProducts] = useState(() => {
     try {
       return JSON.parse(
@@ -40,14 +40,14 @@ function Products() {
         );
 
   return (
-    <main className="shop-page">
-      <section className="shop-heading">
+    <section className="shop-page">
+      <div className="shop-heading">
         <p className="shop-eyebrow">THE KIDIST COLLECTION</p>
         <h1>Discover Your Style</h1>
         <p>Elegant pieces selected for your everyday moments.</p>
-      </section>
+      </div>
 
-      <section className="shop-categories">
+      <div className="shop-categories">
         {categories.map((category) => (
           <button
             key={category}
@@ -62,12 +62,15 @@ function Products() {
             {category}
           </button>
         ))}
-      </section>
+      </div>
 
-      <section className="shop-product-grid">
+      <div className="shop-product-grid">
         {filteredProducts.map((product) => (
           <article className="shop-product-card" key={product.id}>
-            <Link to={`/products/${product.id}`} className="shop-product-image">
+            <Link
+              to={`/products/${product.id}`}
+              className="shop-product-image"
+            >
               <img
                 src={product.image}
                 alt={product.name}
@@ -79,11 +82,13 @@ function Products() {
 
             <div className="shop-product-info">
               <p>{product.category}</p>
+
               <h2>
                 <Link to={`/products/${product.id}`}>
                   {product.name}
                 </Link>
               </h2>
+
               <strong>
                 ETB {Number(product.price || 0).toLocaleString()}
               </strong>
@@ -97,12 +102,14 @@ function Products() {
             </div>
           </article>
         ))}
-      </section>
+      </div>
 
       {filteredProducts.length === 0 && (
-        <p className="shop-empty">No products found in this category.</p>
+        <p className="shop-empty">
+          No products found in this category.
+        </p>
       )}
-    </main>
+    </section>
   );
 }
 

@@ -9,11 +9,10 @@ function NewArrivals() {
   );
 
   return (
-    <main className="new-arrivals-page">
+    <section className="new-arrivals-page">
 
       {/* Header */}
-      <section className="new-arrivals-header">
-
+      <div className="new-arrivals-header">
         <p className="new-arrivals-label">
           KIDIST COLLECTION
         </p>
@@ -23,16 +22,12 @@ function NewArrivals() {
         <p>
           Discover the latest pieces added to our collection.
         </p>
-
-      </section>
+      </div>
 
       {/* Products */}
-      <section className="new-arrivals-container">
-
+      <div className="new-arrivals-container">
         {newProducts.length === 0 ? (
-
           <div className="new-arrivals-empty">
-
             <h2>No New Arrivals Yet</h2>
 
             <p>
@@ -45,28 +40,19 @@ function NewArrivals() {
             >
               Shop All Products
             </Link>
-
           </div>
-
         ) : (
-
           <div className="new-arrivals-grid">
-
             {newProducts.map((product) => (
-
               <article
                 className="new-arrival-card"
                 key={product.id}
               >
-
-                {/* Product Image */}
                 <Link
                   to={`/products/${product.id}`}
                   className="new-arrival-image-link"
                 >
-
                   <div className="new-arrival-image">
-
                     <img
                       src={product.image}
                       alt={product.name}
@@ -75,39 +61,25 @@ function NewArrivals() {
                     <span className="new-badge">
                       NEW
                     </span>
-
                   </div>
-
                 </Link>
 
-                {/* Product Information */}
                 <div className="new-arrival-info">
+                  <p>{product.category}</p>
 
-                  <p>
-                    {product.category}
-                  </p>
-
-                  <h2>
-                    {product.name}
-                  </h2>
+                  <h2>{product.name}</h2>
 
                   <strong>
-                    ${product.price.toFixed(2)}
+                    ${Number(product.price || 0).toFixed(2)}
                   </strong>
-
                 </div>
-
               </article>
-
             ))}
-
           </div>
-
         )}
+      </div>
 
-      </section>
-
-    </main>
+    </section>
   );
 }
 

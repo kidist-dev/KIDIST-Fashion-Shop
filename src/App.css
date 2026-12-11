@@ -7303,3 +7303,48 @@ a {
     width: 100%;
   }
 }
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.top-bar,
+.navbar {
+  position: relative;
+}
+
+/* Homepage full-screen scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+.home-page {
+  width: 100%;
+}
+
+.home-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: start;
+}
+
+/* Smooth section-by-section scrolling */
+html {
+  scroll-snap-type: y proximity;
+}
+
+.hero-screen,
+.category-screen {
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.home-page > section[id] {
+  scroll-margin-top: 110px;
+}

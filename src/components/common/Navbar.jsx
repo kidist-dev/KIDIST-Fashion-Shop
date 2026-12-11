@@ -1,11 +1,38 @@
-import { useState, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import { useState, useMemo, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import products from "../../data/products";
 
 function Navbar() {
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+const scrollToSection = (sectionId) => {
+  if (location.pathname !== "/") {
+    navigate(`/#${sectionId}`);
+    return;
+  }
+
+  document.getElementById(sectionId)?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+};
+
+useEffect(() => {
+  if (location.pathname === "/" && location.hash) {
+    const sectionId = location.hash.substring(1);
+
+    requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }
+}, [location.pathname, location.hash]);
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -41,7 +68,7 @@ function Navbar() {
   };
 
   return (
-    <>
+    <div className="sticky-header">
       {/* Luxury announcement bar */}
       <div className="top-bar">
         <div className="top-bar-left">
@@ -76,31 +103,76 @@ function Navbar() {
           </Link>
 
           {/* Navigation */}
-          <nav className="nav-links">
-            <Link to="/" className="nav-link">
-              Home
-            </Link>
+          
+<nav className="nav-links">
+  <Link
+    to="/"
+    className="nav-link"
+    onClick={(e) => {
+      if (location.pathname === "/") {
+        e.preventDefault();
+        scrollToSection("home");
+      }
+    }}
+  >
+    Home
+  </Link>
 
-            <Link to="/products" className="nav-link">
-              Shop
-            </Link>
+  <a href="/#shop" className="nav-link"
+    onClick={(e) => {
+      e.preventDefault();
+      scrollToSection("shop");
+    }}
+  >
+    Shop
+  </a>
 
-            <Link to="/collections" className="nav-link">
-              Categories <span className="nav-arrow">⌄</span>
-            </Link>
+  <a href="/#categories" className="nav-link"
+    onClick={(e) => {
+      e.preventDefault();
+      scrollToSection("categories");
+    }}
+  >
+    Categories <span className="nav-arrow">⌄</span>
+  </a>
 
-            <Link to="/new-arrivals" className="nav-link">
-              New Arrivals
-            </Link>
+  <a href="/#new-arrivals" className="nav-link"
+    onClick={(e) => {
+      e.preventDefault();
+      scrollToSection("new-arrivals");
+    }}
+  >
+    New Arrivals
+  </a>
 
-            <Link to="/about" className="nav-link">
-              About
-            </Link>
+  <a href="/#about" className="nav-link"
+    onClick={(e) => {
+      e.preventDefault();
+      scrollToSection("about");
+    }}
+  >
+    About
+  </a>
 
-            <Link to="/contact" className="nav-link">
-              Contact
-            </Link>
-          </nav>
+  <a href="/#contact" className="nav-link"
+    onClick={(e) => {
+      e.preventDefault();
+      scrollToSection("contact");
+    }}
+  >
+    Contact
+  </a>
+</nav>
+
+          
+            
+            
+            
+  
+          
+            
+            
+        
 
           {/* Actions */}
           <div className="nav-actions">
@@ -136,11 +208,7 @@ function Navbar() {
             </button>
 
             {/* Wishlist */}
-            <Link
-              to="/wishlist"
-              className="nav-icon"
-              aria-label="Wishlist"
-            >
+            <Link to="/wishlist" className="nav-icon" aria-label="Wishlist">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M20.8 8.8C20.8 13.5 12 19 12 19S3.2 13.5 3.2 8.8C3.2 6.2 5 4.5 7.4 4.5c1.6 0 3.2.9 4.1 2.2.9-1.3 2.5-2.2 4.1-2.2 2.4 0 5.2 1.7 5.2 4.3Z"
@@ -153,11 +221,7 @@ function Navbar() {
             </Link>
 
             {/* Cart */}
-            <Link
-              to="/cart"
-              className="nav-icon"
-              aria-label="Shopping cart"
-            >
+            <Link to="/cart" className="nav-icon" aria-label="Shopping cart">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M3 4h2l2 11h10l3-8H6"
@@ -167,22 +231,8 @@ function Navbar() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                <circle
-                  cx="9"
-                  cy="19"
-                  r="1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <circle
-                  cx="17"
-                  cy="19"
-                  r="1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
+                <circle cx="9" cy="19" r="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <circle cx="17" cy="19" r="1" fill="none" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </Link>
 
@@ -190,14 +240,7 @@ function Navbar() {
             {isAuthenticated ? (
               <Link to="/profile" className="account-link">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle
-                    cx="12"
-                    cy="8"
-                    r="3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
+                  <circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   <path
                     d="M5 20c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"
                     fill="none"
@@ -211,14 +254,7 @@ function Navbar() {
             ) : (
               <Link to="/login" className="account-link">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle
-                    cx="12"
-                    cy="8"
-                    r="3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
+                  <circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   <path
                     d="M5 20c.8-3.2 3.2-5 7-5s6.2 1.8 7 5"
                     fill="none"
@@ -280,7 +316,7 @@ function Navbar() {
           </div>
         )}
       </header>
-    </>
+    </div>
   );
 }
 

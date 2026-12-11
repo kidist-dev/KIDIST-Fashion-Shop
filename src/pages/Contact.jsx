@@ -31,7 +31,7 @@ function Contact() {
   };
 
   return (
-    <main className="contact-page">
+    <section className="contact-page">
 
       {/* HERO */}
 
@@ -318,7 +318,7 @@ function Contact() {
 
       </section>
 
-    </main>
+    </section>
   );
 }
 
